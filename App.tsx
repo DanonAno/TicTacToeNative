@@ -1,16 +1,18 @@
 /**
- * Sample React Native App
- * https://github.com/facebook/react-native
+ * Tic Tac Toe - React Native App
  *
  * @format
  */
 
-import { NewAppScreen } from '@react-native/new-app-screen';
-import { StatusBar, StyleSheet, useColorScheme, View } from 'react-native';
+import React, {useState} from 'react';
+import {StatusBar, StyleSheet, View, useColorScheme} from 'react-native';
 import {
   SafeAreaProvider,
   useSafeAreaInsets,
 } from 'react-native-safe-area-context';
+import {GameScreen} from './src/screens/GameScreen';
+import {LeaderboardScreen} from './src/screens/LeaderboardScreen';
+import type {Screen} from './src/types';
 
 function App() {
   const isDarkMode = useColorScheme() === 'dark';
@@ -24,14 +26,25 @@ function App() {
 }
 
 function AppContent() {
-  const safeAreaInsets = useSafeAreaInsets();
+  const insets = useSafeAreaInsets();
+  const isDark = useColorScheme() === 'dark';
+  const [currentScreen, setCurrentScreen] = useState<Screen>('game');
 
   return (
-    <View style={styles.container}>
-      <NewAppScreen
-        templateFileName="App.tsx"
-        safeAreaInsets={safeAreaInsets}
-      />
+    <View
+      style={[
+        styles.container,
+        {
+          paddingTop: insets.top,
+          paddingBottom: insets.bottom,
+          backgroundColor: isDark ? '#121218' : '#F5F5FA',
+        },
+      ]}>
+      {currentScreen === 'game' ? (
+        <GameScreen onNavigateToLeaderboard={() => setCurrentScreen('leaderboard')} />
+      ) : (
+        <LeaderboardScreen onNavigateToGame={() => setCurrentScreen('game')} />
+      )}
     </View>
   );
 }
